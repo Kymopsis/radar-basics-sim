@@ -31,6 +31,21 @@ data = cube(radar, [Target(r=3.0, v=0.8, az=15)])          # [chirp, virtual cha
 rd, ranges, velocities, _ = rd_map(radar, data)
 ```
 
+## Free online calculators for the same formulas
+
+No Python at hand? Three free browser calculators on [kymopsis.com/tools](https://kymopsis.com/tools/?utm_source=github&utm_medium=readme&utm_campaign=radar-basics-sim) solve the same equations
+as the scripts here, with live plots that redraw on every input and a link you can share for each result.
+No sign-up, nothing to install. Their numbers are tested against this simulator.
+
+| Question | Formula | Checked example | Calculator | Script here |
+| --- | --- | --- | --- | --- |
+| What is the range resolution of an FMCW radar, and what sets its maximum range and velocity? | ΔR = c / 2B, Rmax = fs·c / 2S, vmax = λ / 4Tc, Δv = λ / 2N·Tc | 60.5 GHz, 4 GHz swept in 40 µs, 256 samples at 6.4 MHz, 64 chirps every 50 µs: ΔR 3.75 cm, Rmax 9.59 m, vmax ±24.8 m/s, Δv 0.77 m/s | [FMCW radar calculator](https://kymopsis.com/tools/fmcw-radar-calculator/?utm_source=github&utm_medium=readme&utm_campaign=radar-basics-sim) | `ch05`, `ch06`, `ch10` |
+| How far can a radar detect a target, and what is the SNR at a given range? | SNR = Pt·Gt·Gr·λ²·σ·T / ((4π)³·R⁴·k·T0·F·L) | 10 dBm, 8 dBi antennas, 1 m² target, 2.56 ms, noise figure 12 dB, 3 dB loss at 60.5 GHz: 39.98 dB at 10 m, 47.27 m for 13 dB | [Radar range equation calculator](https://kymopsis.com/tools/radar-range-equation-calculator/?utm_source=github&utm_medium=readme&utm_campaign=radar-basics-sim) | `ch07` |
+| What is the angle resolution of a MIMO radar? | N = Ntx·Nrx virtual elements, beamwidth ≈ 0.886·λ / (N·d) | 2T4R at λ/2 spacing: 8 virtual elements, 12.8° beam, ±90° field of view | [Radar angle resolution calculator](https://kymopsis.com/tools/radar-angle-resolution-calculator/?utm_source=github&utm_medium=readme&utm_campaign=radar-basics-sim) | `ch12`, `ch14` |
+
+The JavaScript behind these pages is open too: [Kymopsis/rf-math](https://github.com/Kymopsis/rf-math) (MIT),
+which also covers RF bench formulas such as VSWR, dBm, cable loss and free-space path loss.
+
 ## Examples (one per chapter)
 
 | Script | What it solves | Chapter |
@@ -118,6 +133,8 @@ clutter (some chapters add these explicitly in their own scripts).
 | Maximum unambiguous velocity | vmax = λ / 4Tc' (Tc' = time between chirps of the same transmitter) |
 | Velocity resolution | Δv = λ / 2N·Tc' |
 | Phase difference between receivers | Δφ = 2π·d·sin θ / λ |
+
+To try these with your own numbers in a browser, see the [free radar calculators](https://kymopsis.com/tools/?utm_source=github&utm_medium=readme&utm_campaign=radar-basics-sim#radar-tools).
 
 ## Tests
 
